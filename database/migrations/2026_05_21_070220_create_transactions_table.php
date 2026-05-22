@@ -6,15 +6,16 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up(): void {
-    Schema::create('transactions', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-        $table->foreignId('tool_id')->constrained('tools')->onDelete('cascade');
-        $table->timestamps(); 
-    });
-}
-
+    public function up(): void
+    {
+        Schema::create('transactions', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('tool_id')->constrained('tools')->onDelete('cascade');
+            $table->string('keterangan'); // <-- Baris ini wajib ada untuk fitur baru
+            $table->timestamps();
+        });
+    }
     public function down(): void
     {
         Schema::dropIfExists('transactions');

@@ -3,35 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | Sistem Bengkel ATMI</title>
+    <title>Sistem Login Bengkel</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-zinc-950 flex items-center justify-center h-screen font-sans text-zinc-300">
+<body class="bg-zinc-950 flex justify-center items-center h-screen text-zinc-300 font-sans">
     <div class="bg-zinc-900 p-8 rounded-xl border border-zinc-800 shadow-2xl w-96">
-        <div class="text-center mb-8">
-            <h2 class="text-2xl font-bold text-zinc-100 tracking-wider">BENGKEL ATMI</h2>
-            <p class="text-xs text-zinc-500 mt-1 uppercase tracking-widest">Autentikasi Sistem</p>
-        </div>
-
+        <h2 class="text-2xl font-bold text-center text-zinc-100 mb-6 tracking-widest uppercase">ATMI <span class="text-red-700">MONITOR</span></h2>
+        
+        @if(session('success'))
+            <div class="bg-emerald-900/30 border border-emerald-800 text-emerald-400 text-xs p-3 rounded mb-4 text-center">{{ session('success') }}</div>
+        @endif
         @if(session('error'))
-            <div class="bg-red-900/30 border-l-4 border-red-500 text-red-300 p-3 text-xs mb-6 font-mono">
-                {{ session('error') }}
-            </div>
+            <div class="bg-red-900/30 border border-red-800 text-red-400 text-xs p-3 rounded mb-4 text-center">{{ session('error') }}</div>
         @endif
 
-        <form action="/login" method="POST" class="space-y-5">
+        <form action="/login" method="POST" class="space-y-4">
             @csrf
             <div>
-                <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wide mb-2">ID Pengguna</label>
-                <input type="text" name="username" required placeholder="Masukkan username..." class="w-full p-2.5 bg-zinc-800 border border-zinc-700 rounded-md text-zinc-200 focus:outline-none focus:border-red-800 focus:ring-1 focus:ring-red-800 placeholder-zinc-600 font-mono text-sm">
+                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">ID Pengguna</label>
+                <input type="text" name="username" class="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-sm text-zinc-100 focus:border-red-800 focus:outline-none" required>
             </div>
             <div>
-                <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wide mb-2">Kata Sandi</label>
-                <input type="password" name="password" required placeholder="••••••••" class="w-full p-2.5 bg-zinc-800 border border-zinc-700 rounded-md text-zinc-200 focus:outline-none focus:border-red-800 focus:ring-1 focus:ring-red-800 placeholder-zinc-600 font-mono text-sm">
+                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Sandi Otorisasi</label>
+                <input type="password" name="password" class="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-sm text-zinc-100 focus:border-red-800 focus:outline-none" required>
             </div>
-            <button type="submit" class="w-full bg-red-900 text-zinc-100 p-2.5 rounded-md hover:bg-red-800 font-bold tracking-wide transition-colors border border-red-800 mt-4">
-                LOGIN SISTEM
-            </button>
+            <button type="submit" class="w-full bg-red-900 hover:bg-red-800 text-white font-bold py-2 rounded text-sm tracking-wider transition-colors mt-2">AKSES SISTEM</button>
         </form>
     </div>
 </body>
